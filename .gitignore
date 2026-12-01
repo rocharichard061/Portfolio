@@ -12,3 +12,9 @@ test-results/
 playwright-report/
 coverage/
 *.log
+
+.artifacts/
+test-results/
+playwright-report/
+coverage/
+*.log

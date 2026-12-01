@@ -42,6 +42,19 @@ for (const [width, height] of sizes) {
       await expect(
         page.getByRole("heading", { level: 1, name: title }),
       ).toBeVisible();
+      if (label === "home" || label === "works") {
+        const card = page.locator(".project-card");
+        const preview = card.getByRole("img", { name: /Smartphone.*MiniBank/ });
+        await expect(preview).toHaveAttribute(
+          "src",
+          "/images/projects/minibank-preview.png",
+        );
+        await expect(preview).toHaveCSS("object-fit", "contain");
+        await expect(card.getByText("Protótipo de interface")).toBeVisible();
+        await expect(card.getByLabel("Código em Conta.java")).toHaveCount(0);
+      } else if (label === "minibank") {
+        await expect(page.getByLabel("Código em Conta.java")).toBeVisible();
+      }
       const metrics = await page.evaluate(async () => {
         await document.fonts.ready;
         const images = [...document.images];
@@ -197,6 +210,33 @@ test("marquee, paralaxe e movimento contínuo", async ({ page }) => {
   await expect
     .poll(() => track.evaluate((el) => getComputedStyle(el).animationPlayState))
     .toBe("paused");
+});
+
+test("prévia do MiniBank mantém paralaxe e limita o zoom ao hover com movimento", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/works");
+  const preview = page.locator(".project-preview");
+  const image = preview.getByRole("img");
+  const layer = preview.locator("[data-parallax]");
+  await preview.scrollIntoViewIfNeeded();
+  const before = await layer.evaluate((el) => getComputedStyle(el).transform);
+  await page.evaluate(() => scrollBy({ top: 180, behavior: "instant" }));
+  await expect
+    .poll(() => layer.evaluate((el) => getComputedStyle(el).transform))
+    .not.toBe(before);
+  await preview.hover();
+  await expect(image).toHaveCSS("transform", "matrix(1.03, 0, 0, 1.03, 0, 0)");
+  await expect(preview).toHaveCSS("overflow", "hidden");
+  await page.mouse.move(0, 0);
+  await expect(image).toHaveCSS("transform", "none");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await preview.hover();
+  await expect(image).toHaveCSS("transform", "none");
+  await expect(layer).toHaveCSS("transform", "none");
 });
 
 test("gesto real de toque no marquee", async ({ browser }) => {

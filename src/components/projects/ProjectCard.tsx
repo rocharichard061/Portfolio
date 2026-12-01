@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 import type { Project } from "../../types/content";
-import { ProjectArt } from "./ProjectArt";
+import { ProjectPreview } from "./ProjectPreview";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
@@ -19,7 +19,7 @@ export function ProjectCard({ project }: { project: Project }) {
           Ver estudo de caso <ArrowUpRight size={16} />
         </Link>
       </div>
-      {project.slug === "minibank" && <ProjectArt project={project} />}
+      {project.preview && <ProjectPreview image={project.preview} />}
     </article>
   );
 }

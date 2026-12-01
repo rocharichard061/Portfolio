@@ -14,6 +14,14 @@ export type StudyReference = {
   url: string;
 };
 
+export type ProjectPreviewImage = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -25,4 +33,5 @@ export type Project = {
   summary: string;
   repository: string;
   technologies: readonly string[];
+  preview?: ProjectPreviewImage;
 };

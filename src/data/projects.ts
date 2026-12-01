@@ -11,6 +11,13 @@ export const minibank = {
   summary:
     "API bancária em Java e Spring Boot, com regras de domínio e persistência relacional em PostgreSQL.",
   repository: "https://github.com/rocharichard061/minibank-api",
+  preview: {
+    src: "/images/projects/minibank-preview.png",
+    alt: "Smartphone com a tela inicial do MiniBank, exibindo saldo e movimentações ilustrativas.",
+    caption: "Protótipo de interface",
+    width: 1404,
+    height: 1536,
+  },
   technologies: [
     "java",
     "spring-boot",

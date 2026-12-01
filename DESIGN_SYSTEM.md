@@ -21,3 +21,5 @@ A estrutura parte das medidas em [REFERENCE_ANALYSIS.md](REFERENCE_ANALYSIS.md).
 | Movimento contínuo         | Marquee a 50 px/s e rotação de interesses a cada 2,6 s            |
 
 Os componentes usam `prefers-reduced-motion`. Em movimento reduzido o ticker vira uma faixa rolável e os interesses ficam disponíveis como lista.
+
+A prévia de projeto mantém o raio de painel de 24 px e a altura responsiva do card. A imagem usa sua proporção intrínseca com `object-fit: contain`. O fundo local `#fdfdfd` combina com as bordas do protótipo do MiniBank. A camada preserva o curso de 20 px de paralaxe em cada direção. Com mouse e movimento habilitado, o zoom chega a 1,03 e reutiliza os tokens de duração e easing do hover.
