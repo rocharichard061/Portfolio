@@ -1,0 +1,5 @@
+.artifacts
+public/icons
+public/fonts
+package-lock.json
+dist

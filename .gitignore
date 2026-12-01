@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.artifacts/reference/
+.artifacts/implementation/
+.artifacts/playwright/
+.vercel/
+.env*
+!.env.example
+
+.artifacts/
+test-results/
+playwright-report/
+coverage/
+*.log

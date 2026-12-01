@@ -1,0 +1,10 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/works", "destination": "/index.html" },
+    { "source": "/works/:path*", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" }
+  ]
+}
