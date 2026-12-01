@@ -9,7 +9,6 @@ export const copy = {
       "Estudante de Engenharia de Software | Java Back-end | Arquitetura de Software",
   },
   bento: {
-    introduction: "Engenharia de software com paixão por aprender.",
     education:
       "Desenvolvimento back-end, arquitetura e fundamentos da computação.",
     inspiration: "Construir sistemas confiáveis que resolvem problemas reais.",
